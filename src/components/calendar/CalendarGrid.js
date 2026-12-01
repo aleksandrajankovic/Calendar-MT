@@ -1,6 +1,6 @@
 import { buildCalendarData } from "@/lib/calendar/calendarGridHelpers";
 import { renderModalHTML } from "@/lib/calendar/promoModalHtml";
-import { UI } from "@/lib/market";
+import { UI, SHOW_ADJACENT_MONTH_DAYS } from "@/lib/market";
 import CalendarDayCell from "./CalendarDayCell";
 import CalendarGhostCell from "./CalendarGhostCell";
 import CalendarMobileStack from "./CalendarMobileStack";
@@ -79,6 +79,7 @@ export default function CalendarGrid({
               if (cell.type === "blank") return <div key={cell.key} aria-hidden="true" />;
 
               if (cell.type === "prev" || cell.type === "next") {
+                if (!SHOW_ADJACENT_MONTH_DAYS) return <div key={cell.key} aria-hidden="true" />;
                 return isFootball
                   ? <CalendarGhostBall key={cell.key} cell={cell} />
                   : <CalendarGhostCell key={cell.key} cell={cell} />;

@@ -17,6 +17,10 @@ export const SITE_SHORT_NAME = "MB Calendar";
 export const SITE_DESCRIPTION =
   "Stay up to date with daily offers, discover new promotions, and enjoy exclusive rewards through the Meridianbet Promotions Calendar.";
 
+// Dani prethodnog/sledećeg meseca u prvom i poslednjem redu desktop mreže.
+// false = ta polja ostaju prazna (raspored po danima u nedelji se ne menja)
+export const SHOW_ADJACENT_MONTH_DAYS = false;
+
 export const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
