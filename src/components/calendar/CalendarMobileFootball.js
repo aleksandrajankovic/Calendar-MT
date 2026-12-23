@@ -364,7 +364,7 @@ export default function CalendarMobileFootball({
               ${isGold && !locked ? "gold-ball-glow" : ""}
               bg-black/40
               transition duration-300
-              ${locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer active:scale-[0.97]"}
+              ${locked ? (selectedDay?.isPast ? "opacity-40 grayscale cursor-not-allowed" : "opacity-50 cursor-not-allowed") : "cursor-pointer active:scale-[0.97]"}
             `}
             style={{ boxShadow: "30px 0px 10px rgba(0,0,0,0.75)" }}
             aria-label={selectedDay ? `${UI.day} ${selectedDay.day}` : ""}
@@ -387,7 +387,7 @@ export default function CalendarMobileFootball({
               sizes="(min-height: 800px) min(68vw, 292px), min(72vw, 320px)"
             />
 
-            {locked && <LockOverlay size="60px 60px" />}
+            {locked && !selectedDay?.isPast && <LockOverlay size="60px 60px" />}
 
             {isToday && (
               <span className="pointer-events-none absolute inset-0 rounded-full animate-ping ring-2 ring-[#FACC01]/30" />

@@ -55,7 +55,7 @@ export default function CalendarDayBall({ cell, adminPreview }) {
           ${knockoutPhase ? getKnockoutRingClass(knockoutPhase) : ""}
           ${isGold && !locked ? "gold-ball-glow" : ""}
           transition duration-200
-          ${locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:scale-[1.06] active:scale-[0.97]"}
+          ${locked ? (cell.isPast ? "opacity-40 grayscale cursor-not-allowed" : "opacity-50 cursor-not-allowed") : "cursor-pointer hover:scale-[1.06] active:scale-[0.97]"}
           bg-black/40
         `}
         aria-label={`${UI.day} ${cell.day}`}
@@ -77,7 +77,8 @@ export default function CalendarDayBall({ cell, adminPreview }) {
         <PromoBallIcon src={cell.icon} spin={knockoutPhase && !locked} />
 
         {/* lock overlay */}
-        {locked && <LockOverlay size="36% 36%" />}
+        {/* prošli (istekli) dani: crno-beli, bez katanca — katanac samo za buduće */}
+        {locked && !cell.isPast && <LockOverlay size="36% 36%" />}
       </button>
       </div>
 

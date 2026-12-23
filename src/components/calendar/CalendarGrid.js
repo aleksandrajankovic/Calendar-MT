@@ -41,8 +41,8 @@ export default function CalendarGrid({
   // Mobilni prikazi dobijaju dane već na serveru (samo polja koja koriste),
   // da bi kartica/lopta sa slikom bila u HTML-u odmah — ne tek posle JS-a (brži LCP).
   const mobileDays = daysPayload.filter((d) => d.day >= from && d.day <= to).map(
-    ({ day, isToday, hasPromo, isLocked, isFutureForUx, category, knockoutPhase, icon }) => ({
-      day, isToday, hasPromo, isLocked, isFutureForUx, category, knockoutPhase, icon,
+    ({ day, isToday, hasPromo, isLocked, isPast, isFutureForUx, category, knockoutPhase, icon }) => ({
+      day, isToday, hasPromo, isLocked, isPast, isFutureForUx, category, knockoutPhase, icon,
     })
   );
 

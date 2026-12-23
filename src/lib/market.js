@@ -21,6 +21,10 @@ export const SITE_DESCRIPTION =
 // false = ta polja ostaju prazna (raspored po danima u nedelji se ne menja)
 export const SHOW_ADJACENT_MONTH_DAYS = false;
 
+// true = prošli dani se zaključavaju kao i budući — igrač vidi samo današnju promociju
+// (i njihovi /promo/... linkovi više ne otvaraju sadržaj). Admin preview i dalje vidi sve.
+export const LOCK_PAST_DAYS = true;
+
 export const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

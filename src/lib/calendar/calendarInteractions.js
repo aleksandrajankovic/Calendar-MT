@@ -187,7 +187,7 @@ export function initCalendarInteractions(rootSelector = "#calendar-root", { open
 
     const day = Number(btn.getAttribute("data-day"));
     const entry = days.find((d) => d.day === day);
-    if (!entry || !entry.hasPromo) return;
+    if (!entry || !entry.hasPromo || entry.isLocked) return;
 
     animatePressClick(btn, entry);
   });
@@ -235,7 +235,7 @@ export function initCalendarInteractions(rootSelector = "#calendar-root", { open
   // (modal je i dalje sakriven), padamo nazad na uobičajeno klijentsko otvaranje.
   if (openDay != null) {
     const entry = days.find((d) => d.day === openDay);
-    if (entry && entry.hasPromo) {
+    if (entry && entry.hasPromo && !entry.isLocked) {
       if (!modal.classList.contains("hidden")) {
         isOpen = true;
         currentEntry = entry;

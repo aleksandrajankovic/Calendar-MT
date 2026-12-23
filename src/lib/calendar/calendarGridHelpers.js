@@ -1,6 +1,6 @@
 // src/lib/calendarGridHelpers.js
 import { buildPromoUrlISO, slugify } from "@/lib/calendar/slug";
-import { TIME_ZONE } from "@/lib/market";
+import { TIME_ZONE, LOCK_PAST_DAYS } from "@/lib/market";
 
 function asArray(x) {
   if (Array.isArray(x)) return x;
@@ -95,7 +95,8 @@ export function buildCalendarData({
       : null;
 
     const isFutureForUx = adminPreview ? false : isFuture && !isToday;
-    const isLocked = adminPreview ? false : isFutureForUx;
+    const isPastLocked = !adminPreview && LOCK_PAST_DAYS === true && d < todayDateOnly;
+    const isLocked = adminPreview ? false : isFutureForUx || isPastLocked;
 
     const category = promo?.category || "ALL";
     const scratch = !!promo?.scratch;
@@ -110,6 +111,7 @@ export function buildCalendarData({
       isToday,
       isFutureForUx,
       isLocked,
+      isPast: isPastLocked,
       icon,
       category,
       knockoutPhase,
@@ -143,6 +145,7 @@ export function buildCalendarData({
       isToday,
       isFutureForUx,
       isLocked,
+      isPast: isPastLocked,
       icon,
 
       promo: promo

@@ -41,7 +41,7 @@ export default function CalendarDayCell({ cell, lang, adminPreview }) {
           transition
           ${
             locked
-              ? "opacity-70 cursor-not-allowed"
+              ? cell.isPast ? "opacity-50 grayscale cursor-not-allowed" : "opacity-70 cursor-not-allowed"
               : "cursor-pointer hover:scale-[1.02]"
           }
         `}
@@ -62,7 +62,7 @@ export default function CalendarDayCell({ cell, lang, adminPreview }) {
           sizes="(min-width: 1024px) 150px, 110px"
           className="absolute right-0 inset-y-0 h-full w-[90%] object-contain object-right"
         />
-        {locked && <LockOverlay />}
+        {locked && !cell.isPast && <LockOverlay />}
       </button>
     </div>
   );
